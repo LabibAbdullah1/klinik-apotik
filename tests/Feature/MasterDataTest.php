@@ -97,7 +97,7 @@ class MasterDataTest extends TestCase
 
     public function test_admin_can_create_new_poli(): void
     {
-        $kodePoli = 'POL-T'.rand(10, 99);
+        $kodePoli = 'POL-'.rand(1000, 9999);
 
         $response = $this->actingAs($this->adminUser)->post(route('admin.poli.store'), [
             'kode_poli' => $kodePoli,

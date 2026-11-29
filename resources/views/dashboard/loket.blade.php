@@ -7,25 +7,53 @@
 <div class="space-y-6">
     <!-- Quick Statistics -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Pendaftar</span>
-            <div class="text-2xl font-bold text-rose-950 mt-1">{{ $stats['total_daftar'] }}</div>
-            <span class="text-[11px] text-slate-500">Hari Ini (WIB)</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Pendaftar</span>
+                <div class="text-2xl font-bold text-rose-950 mt-1">{{ $stats['total_daftar'] }}</div>
+                <span class="text-[11px] text-slate-500">Hari Ini (WIB)</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                </svg>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Menunggu Poli</span>
-            <div class="text-2xl font-bold text-amber-600 mt-1">{{ $stats['menunggu'] }}</div>
-            <span class="text-[11px] text-slate-500">Antrean ruang tunggu</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Menunggu Poli</span>
+                <div class="text-2xl font-bold text-amber-600 mt-1">{{ $stats['menunggu'] }}</div>
+                <span class="text-[11px] text-slate-500">Antrean ruang tunggu</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Sedang Diperiksa</span>
-            <div class="text-2xl font-bold text-blue-600 mt-1">{{ $stats['diperiksa'] }}</div>
-            <span class="text-[11px] text-slate-500">Di dalam bilik dokter</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Sedang Diperiksa</span>
+                <div class="text-2xl font-bold text-blue-600 mt-1">{{ $stats['diperiksa'] }}</div>
+                <span class="text-[11px] text-slate-500">Di dalam bilik dokter</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Selesai Berobat</span>
-            <div class="text-2xl font-bold text-emerald-600 mt-1">{{ $stats['selesai'] }}</div>
-            <span class="text-[11px] text-slate-500">RME & resep tuntas</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Selesai Berobat</span>
+                <div class="text-2xl font-bold text-emerald-600 mt-1">{{ $stats['selesai'] }}</div>
+                <span class="text-[11px] text-slate-500">RME & resep tuntas</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
         </div>
     </div>
 

@@ -5,10 +5,14 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DokterController;
 use App\Http\Controllers\JadwalPraktikController;
+use App\Http\Controllers\LaporanAnalitikController;
+use App\Http\Controllers\ObatBatchController;
+use App\Http\Controllers\ObatController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\PoliController;
 use App\Http\Controllers\PoliPemeriksaanController;
+use App\Http\Controllers\ResepApotekController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -26,7 +30,7 @@ Route::get('/antrean/display/api', [AntreanDisplayController::class, 'pollApi'])
 // Authentication Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [LoginController::class, 'login'])->name('login.post');
+    Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:login')->name('login.post');
 });
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
@@ -74,6 +78,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/rekam-medis/{rekamMedis}', [PoliPemeriksaanController::class, 'show'])->name('rekam-medis.show');
         Route::post('/rekam-medis/{rekamMedis}/addendum', [PoliPemeriksaanController::class, 'storeAddendum'])->name('rekam-medis.addendum');
 
+        // Peresepan Obat oleh Dokter
+        Route::get('/rekam-medis/{rekamMedis}/resep', [ResepApotekController::class, 'createResep'])->name('rekam-medis.resep.create');
+        Route::post('/rekam-medis/resep', [ResepApotekController::class, 'storeResep'])->name('rekam-medis.resep.store');
+
         // API ICD-10 Cascasding & Search
         Route::get('/api/icd/hierarchy', [PoliPemeriksaanController::class, 'apiIcdHierarchy'])->name('api.icd.hierarchy');
         Route::get('/api/icd/search', [PoliPemeriksaanController::class, 'apiIcdSearch'])->name('api.icd.search');
@@ -82,10 +90,29 @@ Route::middleware('auth')->group(function () {
     // Apotek & Farmasi Module
     Route::middleware('role:admin,apoteker')->prefix('apotek')->name('apotek.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'apoteker'])->name('dashboard');
+
+        // Master Obat
+        Route::resource('obat', ObatController::class)->except(['show', 'destroy']);
+
+        // Manajemen Batch Multi-ED
+        Route::get('/batch', [ObatBatchController::class, 'index'])->name('batch.index');
+        Route::get('/batch/create', [ObatBatchController::class, 'create'])->name('batch.create');
+        Route::post('/batch', [ObatBatchController::class, 'store'])->name('batch.store');
+
+        // Antrean Resep, Telaah & Dispensasi FEFO
+        Route::get('/resep', [ResepApotekController::class, 'antrean'])->name('resep.index');
+        Route::get('/resep/{resep}/telaah', [ResepApotekController::class, 'telaah'])->name('resep.telaah');
+        Route::post('/resep/{resep}/dispensasi', [ResepApotekController::class, 'dispensasi'])->name('resep.dispensasi');
+        Route::get('/resep/{resep}/etiket', [ResepApotekController::class, 'etiket'])->name('resep.etiket');
     });
 
     // Manajemen & Laporan Eksekutif Module
     Route::middleware('role:admin,manajemen')->prefix('laporan')->name('laporan.')->group(function () {
-        Route::get('/dashboard', [DashboardController::class, 'manajemen'])->name('dashboard');
+        Route::get('/dashboard', [LaporanAnalitikController::class, 'index'])->name('dashboard');
+        Route::get('/diagnosa-icd', [LaporanAnalitikController::class, 'diagnosaIcd'])->name('diagnosa-icd');
+        Route::get('/kunjungan-poli', [LaporanAnalitikController::class, 'kunjunganPoli'])->name('kunjungan-poli');
+        Route::get('/dokter-ranking', [LaporanAnalitikController::class, 'dokterRanking'])->name('dokter-ranking');
+        Route::get('/obat-expiring-risk', [LaporanAnalitikController::class, 'obatExpiringRisk'])->name('obat-expiring-risk');
+        Route::get('/export/{type}', [LaporanAnalitikController::class, 'export'])->name('export');
     });
 });

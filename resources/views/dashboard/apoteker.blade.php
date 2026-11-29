@@ -7,25 +7,53 @@
 <div class="space-y-6">
     <!-- Pharmacy Metrics Grid -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-rose-600 uppercase tracking-wider">Resep Menunggu</span>
-            <div class="text-2xl font-bold text-rose-600 mt-1">{{ $stats['resep_menunggu'] }}</div>
-            <span class="text-[11px] text-slate-500">Antrean telaah obat</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-rose-600 uppercase tracking-wider">Resep Menunggu</span>
+                <div class="text-2xl font-bold text-rose-600 mt-1">{{ $stats['resep_menunggu'] }}</div>
+                <span class="text-[11px] text-slate-500">Antrean telaah obat</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Diserahkan Hari Ini</span>
-            <div class="text-2xl font-bold text-emerald-600 mt-1">{{ $stats['resep_selesai'] }}</div>
-            <span class="text-[11px] text-slate-500">FEFO Multi-Batch valid</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Diserahkan Hari Ini</span>
+                <div class="text-2xl font-bold text-emerald-600 mt-1">{{ $stats['resep_selesai'] }}</div>
+                <span class="text-[11px] text-slate-500">FEFO Multi-Batch valid</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Batch ED < 60 Hari</span>
-            <div class="text-2xl font-bold text-amber-600 mt-1">{{ $stats['batch_kritis'] }}</div>
-            <span class="text-[11px] text-slate-500">Prioritas pengeluaran</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Batch ED < 60 Hari</span>
+                <div class="text-2xl font-bold text-amber-600 mt-1">{{ $stats['batch_kritis'] }}</div>
+                <span class="text-[11px] text-slate-500">Prioritas pengeluaran</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
-            <span class="text-xs font-semibold text-red-600 uppercase tracking-wider">Batch Kedaluwarsa</span>
-            <div class="text-2xl font-bold text-red-600 mt-1">{{ $stats['batch_expired'] }}</div>
-            <span class="text-[11px] text-slate-500">Wajib diblokir (Karantina)</span>
+        <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-red-600 uppercase tracking-wider">Batch Kedaluwarsa</span>
+                <div class="text-2xl font-bold text-red-600 mt-1">{{ $stats['batch_expired'] }}</div>
+                <span class="text-[11px] text-slate-500">Wajib diblokir (Karantina)</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
+                </svg>
+            </div>
         </div>
     </div>
 
@@ -74,11 +102,10 @@
                                 </ul>
                             </td>
                             <td class="py-3 px-4 text-right">
-                                <button type="button"
-                                    onclick="medicalToast('info', 'Sprint 3 Apotek', 'Eksekusi penyerahan obat FEFO multi-batch dan cetak etiket akan aktif pada Sprint 3.')"
-                                    class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition">
-                                    Dispensasi FEFO
-                                </button>
+                                <a href="{{ route('apotek.resep.telaah', $r) }}"
+                                   class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition inline-flex items-center space-x-1">
+                                    <span>Telaah FEFO →</span>
+                                </a>
                             </td>
                         </tr>
                     @empty
