@@ -52,7 +52,7 @@ class Pasien extends Model
             return $this->nik;
         }
 
-        return substr($this->nik, 0, 4) . '********' . substr($this->nik, -4);
+        return substr($this->nik, 0, 4).'********'.substr($this->nik, -4);
     }
 
     public function getNoHpMaskedAttribute(): string
@@ -61,7 +61,7 @@ class Pasien extends Model
             return $this->no_hp;
         }
 
-        return substr($this->no_hp, 0, 4) . '****' . substr($this->no_hp, -3);
+        return substr($this->no_hp, 0, 4).'****'.substr($this->no_hp, -3);
     }
 
     public function getUsiaTahunAttribute(): int

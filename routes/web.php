@@ -1,7 +1,76 @@
 <?php
 
+use App\Http\Controllers\AntreanDisplayController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DokterController;
+use App\Http\Controllers\JadwalPraktikController;
+use App\Http\Controllers\PasienController;
+use App\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\PoliController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    if (auth()->check()) {
+        return LoginController::redirectForUser(auth()->user());
+    }
+
+    return redirect()->route('login');
+});
+
+// Public TV Queue Display
+Route::get('/antrean/display', [AntreanDisplayController::class, 'index'])->name('antrean.display');
+Route::get('/antrean/display/api', [AntreanDisplayController::class, 'pollApi'])->name('antrean.display.api');
+
+// Authentication Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.post');
+});
+
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
+
+// Protected Authenticated Routes
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', function () {
+        return LoginController::redirectForUser(auth()->user());
+    })->name('dashboard');
+
+    // Admin Master Data & Configuration
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+        Route::resource('poli', PoliController::class)->except(['show', 'destroy']);
+        Route::resource('dokter', DokterController::class)->except(['show', 'destroy']);
+        Route::resource('jadwal', JadwalPraktikController::class)->except(['show', 'destroy']);
+    });
+
+    // Loket & Registration Module (Accessible by Admin and Loket)
+    Route::middleware('role:admin,loket')->group(function () {
+        Route::get('/loket/dashboard', [DashboardController::class, 'loket'])->name('loket.dashboard');
+        Route::resource('pasien', PasienController::class)->except(['destroy']);
+
+        Route::get('/pendaftaran/search-pasien-api', [PendaftaranController::class, 'searchPasienApi'])->name('pendaftaran.search-pasien-api');
+        Route::get('/pendaftaran', [PendaftaranController::class, 'index'])->name('pendaftaran.index');
+        Route::get('/pendaftaran/create', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
+        Route::post('/pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
+        Route::get('/pendaftaran/{pendaftaran}/tiket', [PendaftaranController::class, 'tiket'])->name('pendaftaran.tiket');
+        Route::post('/pendaftaran/{pendaftaran}/batal', [PendaftaranController::class, 'batal'])->name('pendaftaran.batal');
+        Route::post('/pendaftaran/{pendaftaran}/panggil', [PendaftaranController::class, 'panggil'])->name('pendaftaran.panggil');
+        Route::post('/pendaftaran/{pendaftaran}/selesai', [PendaftaranController::class, 'selesai'])->name('pendaftaran.selesai');
+    });
+
+    // Poli & Dokter Module
+    Route::middleware('role:admin,dokter')->prefix('dokter')->name('dokter.')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'dokter'])->name('dashboard');
+    });
+
+    // Apotek & Farmasi Module
+    Route::middleware('role:admin,apoteker')->prefix('apotek')->name('apotek.')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'apoteker'])->name('dashboard');
+    });
+
+    // Manajemen & Laporan Eksekutif Module
+    Route::middleware('role:admin,manajemen')->prefix('laporan')->name('laporan.')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'manajemen'])->name('dashboard');
+    });
 });
