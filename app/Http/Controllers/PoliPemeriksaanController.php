@@ -141,7 +141,7 @@ class PoliPemeriksaanController extends Controller
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('error', 'Gagal menyimpan rekam medis: ' . $e->getMessage());
+                ->with('error', 'Gagal menyimpan rekam medis: '.$e->getMessage());
         }
     }
 
@@ -193,7 +193,7 @@ class PoliPemeriksaanController extends Controller
             return redirect()
                 ->back()
                 ->withInput()
-                ->with('error', 'Gagal menambahkan addendum: ' . $e->getMessage());
+                ->with('error', 'Gagal menambahkan addendum: '.$e->getMessage());
         }
     }
 

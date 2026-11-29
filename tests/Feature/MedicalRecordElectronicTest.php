@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\AuditLogAktivitas;
 use App\Models\Dokter;
+use App\Models\JadwalPraktik;
 use App\Models\MasterIcd10;
 use App\Models\Pasien;
 use App\Models\Pendaftaran;
+use App\Models\Poli;
 use App\Models\RekamMedis;
-use App\Models\RekamMedisAddendum;
 use App\Models\User;
 use RuntimeException;
 use Tests\TestCase;
@@ -19,12 +19,28 @@ class MedicalRecordElectronicTest extends TestCase
 
     protected Dokter $dokter;
 
+    protected JadwalPraktik $testJadwal;
+
+    protected Pasien $testPasien;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->dokterUser = User::where('peran', 'dokter')->first();
         $this->dokter = $this->dokterUser->dokter;
+        $this->testPasien = Pasien::first();
+
+        $poli = Poli::first();
+        $this->testJadwal = JadwalPraktik::create([
+            'poli_id' => $poli->poli_id,
+            'dokter_id' => $this->dokter->dokter_id,
+            'hari_praktik' => 'Senin',
+            'jam_mulai' => '08:00:00',
+            'jam_selesai' => '12:00:00',
+            'kuota_harian' => 50,
+            'status_jadwal' => 'Aktif',
+        ]);
     }
 
     /**
@@ -44,20 +60,15 @@ class MedicalRecordElectronicTest extends TestCase
      */
     public function test_dokter_can_start_patient_examination(): void
     {
-        // Cari pendaftaran berstatus Menunggu atau buat baru
-        $pendaftaran = Pendaftaran::where('status_pendaftaran', 'Menunggu')->first();
-        if (! $pendaftaran) {
-            $pasien = Pasien::first();
-            $jadwal = $this->dokter->jadwalPraktik()->first();
-            $pendaftaran = Pendaftaran::create([
-                'pasien_id' => $pasien->pasien_id,
-                'jadwal_id' => $jadwal->jadwal_id,
-                'tanggal_kunjungan' => now()->toDateString(),
-                'nomor_antrean' => 999,
-                'keluhan_awal' => 'Uji klinis panggil antrean',
-                'status_pendaftaran' => 'Menunggu',
-            ]);
-        }
+        $uniqueAntrean = rand(100, 9999);
+        $pendaftaran = Pendaftaran::create([
+            'pasien_id' => $this->testPasien->pasien_id,
+            'jadwal_id' => $this->testJadwal->jadwal_id,
+            'tanggal_kunjungan' => now()->toDateString(),
+            'nomor_antrean' => $uniqueAntrean,
+            'keluhan_awal' => 'Uji klinis panggil antrean',
+            'status_pendaftaran' => 'Menunggu',
+        ]);
 
         $response = $this->actingAs($this->dokterUser)->post(route('poli.mulai', $pendaftaran));
 
@@ -70,15 +81,12 @@ class MedicalRecordElectronicTest extends TestCase
      */
     public function test_dokter_can_store_complete_medical_record_soap_and_icd10(): void
     {
-        $pasien = Pasien::first();
-        $jadwal = $this->dokter->jadwalPraktik()->first();
-
-        // Buat pendaftaran khusus untuk pengujian
+        $uniqueAntrean = rand(100, 9999);
         $pendaftaran = Pendaftaran::create([
-            'pasien_id' => $pasien->pasien_id,
-            'jadwal_id' => $jadwal->jadwal_id,
+            'pasien_id' => $this->testPasien->pasien_id,
+            'jadwal_id' => $this->testJadwal->jadwal_id,
             'tanggal_kunjungan' => now()->toDateString(),
-            'nomor_antrean' => 998,
+            'nomor_antrean' => $uniqueAntrean,
             'keluhan_awal' => 'Keluhan pusing dan batuk berdahak',
             'status_pendaftaran' => 'Diperiksa',
         ]);
