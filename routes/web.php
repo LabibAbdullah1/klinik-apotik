@@ -13,6 +13,7 @@ use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\PoliController;
 use App\Http\Controllers\PoliPemeriksaanController;
 use App\Http\Controllers\ResepApotekController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -44,6 +45,11 @@ Route::middleware('auth')->group(function () {
     // Admin Master Data & Configuration
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+
+        // Kelola Akun Pengguna
+        Route::resource('user', UserController::class)->except(['show', 'destroy']);
+        Route::post('user/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('user.toggle-status');
+
         Route::resource('poli', PoliController::class)->except(['show', 'destroy']);
         Route::resource('dokter', DokterController::class)->except(['show', 'destroy']);
         Route::resource('jadwal', JadwalPraktikController::class)->except(['show', 'destroy']);
