@@ -8,6 +8,7 @@ use App\Http\Controllers\JadwalPraktikController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\PoliController;
+use App\Http\Controllers\PoliPemeriksaanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -60,8 +61,22 @@ Route::middleware('auth')->group(function () {
     });
 
     // Poli & Dokter Module
-    Route::middleware('role:admin,dokter')->prefix('dokter')->name('dokter.')->group(function () {
-        Route::get('/dashboard', [DashboardController::class, 'dokter'])->name('dashboard');
+    Route::middleware('role:admin,dokter')->group(function () {
+        Route::get('/dokter/dashboard', [DashboardController::class, 'dokter'])->name('dokter.dashboard');
+
+        // Antrean & Pemeriksaan Pasien (RME)
+        Route::get('/poli/antrean', [PoliPemeriksaanController::class, 'antrean'])->name('poli.antrean');
+        Route::post('/poli/antrean/{pendaftaran}/mulai', [PoliPemeriksaanController::class, 'mulaiPeriksa'])->name('poli.mulai');
+        Route::get('/poli/periksa/{pendaftaran}', [PoliPemeriksaanController::class, 'periksa'])->name('poli.periksa');
+        Route::post('/poli/periksa', [PoliPemeriksaanController::class, 'store'])->name('poli.store');
+
+        // Ringkasan Rekam Medis (Append-Only) & Addendum
+        Route::get('/rekam-medis/{rekamMedis}', [PoliPemeriksaanController::class, 'show'])->name('rekam-medis.show');
+        Route::post('/rekam-medis/{rekamMedis}/addendum', [PoliPemeriksaanController::class, 'storeAddendum'])->name('rekam-medis.addendum');
+
+        // API ICD-10 Cascasding & Search
+        Route::get('/api/icd/hierarchy', [PoliPemeriksaanController::class, 'apiIcdHierarchy'])->name('api.icd.hierarchy');
+        Route::get('/api/icd/search', [PoliPemeriksaanController::class, 'apiIcdSearch'])->name('api.icd.search');
     });
 
     // Apotek & Farmasi Module

@@ -73,11 +73,17 @@
             </div>
 
             <div class="mt-6 pt-4 border-t border-rose-100">
-                <button type="button" 
-                    onclick="medicalToast('info', 'Sprint 2 Fitur', 'Form SOAP, ICD-10 Picker & Resep Elektronik akan dibuka pada Sprint 2.')"
-                    class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-md shadow-rose-600/20 transition">
-                    Buka Rekam Medis (RME)
-                </button>
+                @if ($antreanDiperiksa)
+                    <a href="{{ route('poli.periksa', $antreanDiperiksa) }}" 
+                       class="block w-full text-center py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-md shadow-rose-600/20 transition">
+                        Buka Rekam Medis (RME) →
+                    </a>
+                @else
+                    <a href="{{ route('poli.antrean') }}" 
+                       class="block w-full text-center py-2.5 px-4 rounded-xl text-xs font-bold text-rose-900 bg-rose-100 hover:bg-rose-200 transition">
+                        Lihat Antrean Pasien
+                    </a>
+                @endif
             </div>
         </div>
 
@@ -112,11 +118,13 @@
                                 <td class="py-2.5 px-3 text-slate-600">{{ $m->pasien->usia_tahun }} Thn ({{ $m->pasien->jenis_kelamin }})</td>
                                 <td class="py-2.5 px-3 text-slate-600 max-w-xs truncate">{{ $m->keluhan_awal }}</td>
                                 <td class="py-2.5 px-3 text-right">
-                                    <button type="button"
-                                        onclick="medicalToast('info', 'Pemeriksaan Klinis', 'Fitur panggil dan periksa aktif pada Sprint 2 (RME).')"
-                                        class="px-3 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
-                                        Panggil Pasien
-                                    </button>
+                                    <form action="{{ route('poli.mulai', $m) }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit"
+                                            class="px-3 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+                                            Panggil Pasien
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         @empty
@@ -152,6 +160,7 @@
                         <th class="py-2.5 px-3">Tanda Vital (TD / Suhu / Nadi)</th>
                         <th class="py-2.5 px-3">Diagnosa Utama ICD-10</th>
                         <th class="py-2.5 px-3">Status</th>
+                        <th class="py-2.5 px-3 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-rose-50">
@@ -168,6 +177,12 @@
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                     Tersimpan Permanen
                                 </span>
+                            </td>
+                            <td class="py-2.5 px-3 text-right">
+                                <a href="{{ route('rekam-medis.show', $rm) }}" 
+                                   class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+                                    Lihat RME →
+                                </a>
                             </td>
                         </tr>
                     @empty
